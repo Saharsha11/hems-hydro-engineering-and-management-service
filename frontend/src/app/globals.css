@@ -1,26 +1,185 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Colors */
+  --color-primary: #3857A7;
+  --color-on-primary: #FFFFFF;
+  --color-primary-hover: #204291;
+  --color-primary-tint: #EEF0FF;
+  --color-navy: #14254A;
+  --color-on-navy: #FFFFFF;
+  --color-accent: #F2A81D;
+  --color-on-accent: #14254A;
+  --color-background: #FFFFFF;
+  --color-on-background: #465066;
+  --color-soft-background: #F3F6FB;
+  --color-on-soft-background: #465066;
+  --color-body-text: #465066;
+  --color-muted-text: #5B657C;
+  --color-outline: #BCC6E1;
+  --color-outline-variant: #D8E2FD;
+  --color-success: #166534;
+  --color-on-success: #FFFFFF;
+  --color-success-container: #DCFCE7;
+  --color-on-success-container: #14532D;
+  --color-warning-container: #FFEEDB;
+  --color-on-warning-container: #442B00;
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FFDAD6;
+  --color-on-error-container: #410002;
+
+  /* Typography */
+  --font-sans: var(--font-source-sans-3), "Source Sans 3", sans-serif;
+  --font-display: var(--font-archivo), "Archivo", sans-serif;
+  --font-headline: var(--font-archivo), "Archivo", sans-serif;
+  --font-title: var(--font-archivo), "Archivo", sans-serif;
+  --font-body: var(--font-source-sans-3), "Source Sans 3", sans-serif;
+  --font-label: var(--font-source-sans-3), "Source Sans 3", sans-serif;
+  --font-nav: var(--font-manrope), "Manrope", sans-serif;
+
+  /* Font Sizes */
+  --text-display-lg: 48px;
+  --text-display-lg--line-height: 56px;
+  --text-display-lg--letter-spacing: -0.5px;
+  --text-display-lg--font-weight: 700;
+
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 38px;
+  --text-display-lg-mobile--letter-spacing: -0.25px;
+  --text-display-lg-mobile--font-weight: 700;
+
+  --text-headline-lg: 36px;
+  --text-headline-lg--line-height: 44px;
+  --text-headline-lg--letter-spacing: -0.25px;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-lg-mobile: 28px;
+  --text-headline-lg-mobile--line-height: 34px;
+  --text-headline-lg-mobile--letter-spacing: -0.25px;
+  --text-headline-lg-mobile--font-weight: 700;
+
+  --text-headline-md: 28px;
+  --text-headline-md--line-height: 34px;
+  --text-headline-md--font-weight: 700;
+
+  --text-headline-sm: 22px;
+  --text-headline-sm--line-height: 28px;
+  --text-headline-sm--font-weight: 700;
+
+  --text-title-md: 18px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--font-weight: 700;
+
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 28px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 16px;
+  --text-body-md--line-height: 24px;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 20px;
+  --text-body-sm--letter-spacing: 0.1px;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-lg: 16px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0.1px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-md: 14px;
+  --text-label-md--line-height: 18px;
+  --text-label-md--letter-spacing: 0.2px;
+  --text-label-md--font-weight: 600;
+
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.3px;
+  --text-label-sm--font-weight: 600;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-DEFAULT: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  /* Transitions */
+  --duration-state-change: 150ms;
+  --duration-surface-enter: 220ms;
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+.hero-left-overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(20, 37, 74, 0.94) 0%,
+    rgba(20, 37, 74, 0.78) 46%,
+    rgba(20, 37, 74, 0.12) 100%
+  );
+}
+
+.contour-bg-light {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360' viewBox='0 0 640 360' fill='none'%3E%3Cpath d='M-40 70 C 90 20, 190 130, 340 80 C 470 35, 560 110, 680 65' stroke='%233857A7' stroke-opacity='0.07' stroke-width='1.2'/%3E%3Cpath d='M-40 130 C 110 85, 220 190, 370 135 C 495 90, 575 165, 680 120' stroke='%233857A7' stroke-opacity='0.06' stroke-width='1.2'/%3E%3Cpath d='M-40 195 C 125 145, 235 250, 395 190 C 515 145, 595 220, 680 175' stroke='%233857A7' stroke-opacity='0.05' stroke-width='1.2'/%3E%3Cpath d='M-40 265 C 140 215, 260 315, 420 255 C 535 210, 610 280, 680 240' stroke='%233857A7' stroke-opacity='0.05' stroke-width='1.2'/%3E%3Cpath d='M120 380 C 170 280, 290 295, 340 380' stroke='%233857A7' stroke-opacity='0.05' stroke-width='1.2'/%3E%3C/svg%3E");
+  background-size: 640px 360px;
+}
+
+.contour-bg-navy {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360' viewBox='0 0 640 360' fill='none'%3E%3Cpath d='M-40 80 C 100 30, 210 140, 350 90 C 480 45, 560 115, 680 75' stroke='%23FFFFFF' stroke-opacity='0.07' stroke-width='1.2'/%3E%3Cpath d='M-40 150 C 115 100, 235 210, 385 155 C 505 110, 585 180, 680 140' stroke='%23FFFFFF' stroke-opacity='0.06' stroke-width='1.2'/%3E%3Cpath d='M-40 230 C 135 180, 255 285, 410 225 C 530 180, 605 245, 680 210' stroke='%23FFFFFF' stroke-opacity='0.05' stroke-width='1.2'/%3E%3C/svg%3E");
+  background-size: 640px 360px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-body-text);
+    font-family: var(--font-source-sans-3), "Source Sans 3", sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-archivo), "Archivo", sans-serif;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes hemsPanelFade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hems-panel-enter {
+  animation: hemsPanelFade 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hems-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .hems-panel-enter {
+    animation: none !important;
+  }
 }
