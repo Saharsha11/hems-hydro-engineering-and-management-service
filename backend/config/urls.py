@@ -19,8 +19,15 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
 
+from accounts.views import AdminOverviewView
+
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('api/auth/', include('accounts.urls')),
+    path('api/admin/overview/', AdminOverviewView.as_view(), name='admin_overview'),
+    path('api/admin/', include('content.urls')),
+    path('api/admin/', include('careers.api_urls')),
+    path('api/admin/', include('accounts.api_urls')),
     path('careers/', include('careers.urls')),
 ]
 

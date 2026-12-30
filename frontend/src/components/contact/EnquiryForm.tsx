@@ -113,7 +113,7 @@ export function EnquiryForm() {
               </span>
               <p className="font-body text-body-sm text-on-success-container">
                 Thank you for contacting HEMS. A principal engineer from our
-                Lalitpur office will respond within one business day.
+                Mid-Baneshwor, Kathmandu office will respond within one business day.
               </p>
             </div>
           </div>

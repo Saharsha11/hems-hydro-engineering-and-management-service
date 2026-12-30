@@ -11,14 +11,14 @@ export function OfficeMapSection() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-left">
             <div className="flex flex-col gap-1">
               <h2 className="font-headline text-headline-md text-navy">
-                Office Location — Jwagal, Lalitpur
+                Office Location — Mid-Baneshwor, Kathmandu
               </h2>
               <p className="font-body text-body-md text-body-text">
-                10 minutes south of Thapathali Bridge, Kathmandu Valley.
+                Located along the Mid-Baneshwor corridor, Kathmandu, Nepal.
               </p>
             </div>
             <span className="font-body text-body-sm text-muted-text tabular-nums">
-              27.6845° N, 85.3188° E
+              27.6946° N, 85.3357° E
             </span>
           </div>
         </Reveal>
@@ -30,7 +30,7 @@ export function OfficeMapSection() {
               className="w-full h-full"
               preserveAspectRatio="xMidYMid slice"
               role="img"
-              aria-label="Map showing HEMS office at Jwagal, Lalitpur-10 near Bagmati River"
+              aria-label="Map showing HEMS office at Mid-Baneshwor, Kathmandu, Nepal"
             >
               <rect width="1200" height="400" fill="#F3F6FB" />
               <g fill="#E6ECF7" stroke="#D8E2FD" strokeWidth="1">
@@ -75,19 +75,19 @@ export function OfficeMapSection() {
                 <line x1="0" y1="230" x2="1200" y2="230" />
               </g>
               <text x="120" y="72" fill="#3857A7" fontSize="13" fontWeight="600">
-                Bagmati River
+                Dhobi Khola
               </text>
               <text x="260" y="224" fill="#5B657C" fontSize="12" fontWeight="600">
-                Kupondole
+                Bijulibazar
               </text>
               <text x="515" y="224" fill="#5B657C" fontSize="12" fontWeight="600">
-                Jwagal Road
+                Mid-Baneshwor
               </text>
               <text x="735" y="305" fill="#5B657C" fontSize="12" fontWeight="600">
-                Patan Dhoka
+                New Baneshwor
               </text>
               <text x="955" y="185" fill="#5B657C" fontSize="12" fontWeight="600">
-                UN Park Corridor
+                Old Baneshwor
               </text>
               <circle cx="560" cy="200" r="28" fill="#3857A7" fillOpacity="0.14" />
               <circle cx="560" cy="200" r="11" fill="#14254A" stroke="#FFFFFF" strokeWidth="3" />
@@ -99,10 +99,10 @@ export function OfficeMapSection() {
                 HEMS Office
               </span>
               <p className="font-title text-title-md text-navy mt-0.5">
-                Jwagal, Lalitpur-10
+                Mid-Baneshwor, Kathmandu
               </p>
               <p className="font-body text-body-sm text-muted-text">
-                Kathmandu Valley, Nepal
+                Nepal
               </p>
             </div>
           </div>

@@ -19,7 +19,7 @@ export const COMPANY_STORY_CONTENT: CompanyStoryContent = {
   headline: "Grounded in Himalayan Hydrology Since 2017",
   paragraphs: [
     "Hydro Engineering and Management Service Pvt. Ltd. (HEMS) was founded in 2017 by practicing hydraulic and structural engineers to address the technical realities of Nepal’s steep river basins, monsoon sediment loads, and seismic terrain.",
-    "Operating from Jwagal, Lalitpur, our multidisciplinary team partners with public utilities, provincial water boards, and independent power producers across feasibility studies, detailed engineering design, and construction supervision.",
+    "Operating from Mid-Baneshwor, Kathmandu, our multidisciplinary team partners with public utilities, provincial water boards, and independent power producers across feasibility studies, detailed engineering design, and construction supervision.",
   ],
   image: "/images/project_pumped_storage.jpg",
   imageAlt: "Hydropower headworks and steep mountain valley in Nepal",
@@ -84,10 +84,10 @@ export const CORE_VALUES: CoreValueItem[] = [
 /** Default team members — swap with Django API (/api/team/) once endpoints are wired. */
 export const DEFAULT_TEAM_MEMBERS: TeamMemberItem[] = [
   {
-    name: "Er. Rajesh Shrestha",
-    position: "Managing Director & Principal Hydropower Engineer",
+    name: "Swayambhu Shakya",
+    position: "Managing Director / Sr. Hydropower Engineer",
     photo: "/images/team_rajesh_shrestha.jpg",
-    photoAlt: "Er. Rajesh Shrestha, Managing Director & Principal Hydropower Engineer",
+    photoAlt: "Swayambhu Shakya, Managing Director / Sr. Hydropower Engineer",
   },
   {
     name: "Er. Anita Gurung",

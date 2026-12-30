@@ -23,7 +23,7 @@ export function ContactOfficeInfo({ siteInfo }: ContactOfficeInfoProps) {
           </h2>
           <p className="font-body text-body-md text-body-text">
             Our civil, hydraulic, and geotechnical engineering teams operate
-            from Jwagal, Lalitpur.
+            from Mid-Baneshwor, Kathmandu, Nepal.
           </p>
         </div>
 

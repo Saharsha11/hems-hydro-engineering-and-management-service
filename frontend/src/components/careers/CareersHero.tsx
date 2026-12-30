@@ -15,7 +15,7 @@ export function CareersHero() {
             </h1>
             <p className="font-body text-body-lg text-body-text max-w-xl text-pretty">
               Work alongside civil, hydraulic, geotechnical, and SCADA
-              specialists in our Lalitpur office and across Himalayan river
+              specialists in our Mid-Baneshwor, Kathmandu office and across Himalayan river
               basins.
             </p>
             <div className="pt-2">
@@ -35,7 +35,7 @@ export function CareersHero() {
             <div className="col-span-7 overflow-hidden rounded-sm border border-outline-variant">
               <img
                 src="/images/about_engineering_team.jpg"
-                alt="HEMS engineering team reviewing structural drawings in the Lalitpur office"
+                alt="HEMS engineering team reviewing structural drawings in the Kathmandu office"
                 className="w-full h-96 object-cover transition-transform duration-700 ease-out hover:scale-105"
               />
             </div>

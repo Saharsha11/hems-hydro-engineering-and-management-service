@@ -107,7 +107,7 @@ const HYDROPOWER_DETAIL: ServiceFullDetail = {
     "Our civil, hydraulic, and geotechnical teams work in close coordination to optimize intake arrangements, desander efficiency, tunnel support classes, penstock alignment, and powerhouse layouts—reducing construction risk and lifecycle maintenance costs across Koshi, Gandaki, and Karnali watersheds.",
   ],
   directDeskNote:
-    "Speak with our hydropower lead in Jwagal, Lalitpur for RFP scoping or technical due diligence.",
+    "Speak with our hydropower lead in Mid-Baneshwor, Kathmandu for RFP scoping or technical due diligence.",
   deliverables: [
     {
       title: "Reconnaissance & Feasibility Studies",
@@ -168,7 +168,7 @@ const HYDROPOWER_DETAIL: ServiceFullDetail = {
       image: "/images/about_engineering_team.jpg",
       alt: "HEMS engineers reviewing hydropower design drawings",
       caption:
-        "Lead civil and hydraulic engineers reviewing headworks reinforcement details in Lalitpur.",
+        "Lead civil and hydraulic engineers reviewing headworks reinforcement details in Kathmandu.",
     },
   ],
   relatedProjects: DEFAULT_RELATED_PROJECTS,
@@ -197,7 +197,7 @@ export const SERVICE_FULL_DETAILS: ServiceFullDetail[] =
         service.description,
         "Since 2017, HEMS has delivered independent, field-verified engineering advisory for public utilities, provincial water agencies, and private infrastructure developers across Nepal—balancing technical safety with lifecycle reliability.",
       ],
-      directDeskNote: `Speak with our ${service.category.toLowerCase()} lead in Jwagal, Lalitpur for RFP scoping or technical due diligence.`,
+      directDeskNote: `Speak with our ${service.category.toLowerCase()} lead in Mid-Baneshwor, Kathmandu for RFP scoping or technical due diligence.`,
       deliverables: [
         ...service.keyTasks.map((task) => ({
           title: task,
@@ -237,7 +237,7 @@ export const SERVICE_FULL_DETAILS: ServiceFullDetail[] =
           image: "/images/about_engineering_team.jpg",
           alt: "HEMS engineers reviewing design drawings",
           caption:
-            "Senior civil and hydraulic engineers reviewing technical drawings in Lalitpur.",
+            "Senior civil and hydraulic engineers reviewing technical drawings in Kathmandu.",
         },
       ],
       relatedProjects: DEFAULT_RELATED_PROJECTS,

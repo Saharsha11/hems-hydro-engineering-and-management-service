@@ -12,7 +12,7 @@ import {
 export const metadata: Metadata = {
   title: "HEMS — Careers",
   description:
-    "Work alongside civil, hydraulic, geotechnical, and SCADA specialists in our Lalitpur office and across Himalayan river basins.",
+    "Work alongside civil, hydraulic, geotechnical, and SCADA specialists in our Mid-Baneshwor, Kathmandu office and across Himalayan river basins.",
 };
 
 export default function CareersPage() {

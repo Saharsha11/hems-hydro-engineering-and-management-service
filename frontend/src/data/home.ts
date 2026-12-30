@@ -14,7 +14,7 @@ export const SITE_INFO: SiteInfo = {
   fullName: "Hydro Engineering & Management Service Pvt. Ltd.",
   footerSummary:
     "Independent hydro engineering and water infrastructure consultancy established in 2017 in Nepal.",
-  addressLines: ["Jwagal, Lalitpur-10", "Kathmandu Valley, Nepal"],
+  addressLines: ["Mid-Baneshwor, Kathmandu", "Nepal"],
   email: "info@hems-nepal.com",
   phone: "+977-1-5550142",
   officeHours: "Sun–Fri, 09:30–17:30 NPT",
