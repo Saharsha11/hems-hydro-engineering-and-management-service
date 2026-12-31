@@ -29,12 +29,12 @@ export const NAV_LINKS: NavLink[] = [
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Projects", href: "/projects" },
+  { label: "Gallery", href: "/gallery" },
   { label: "Careers", href: "/careers" },
 ];
 
 export const FOOTER_LINKS: NavLink[] = [
   ...NAV_LINKS,
-  { label: "Gallery", href: "/gallery" },
   { label: "Contact us", href: "/contact" },
 ];
 
@@ -42,7 +42,7 @@ export const HERO_CONTENT: HeroContent = {
   headline: "Hydro Engineering & Water Infrastructure for Nepal’s River Basins",
   description:
     "Established in 2017, Hydro Engineering and Management Service Pvt. Ltd. delivers civil, hydraulic, and watershed engineering across Nepal.",
-  image: "/images/hero_hydro_dam.jpg",
+  image: "/images/hero_hydro_dam.avif",
   imageAlt: "Concrete hydroelectric dam and Himalayan river valley in Nepal",
   ctaLabel: "Discuss a Project",
   ctaHref: "/contact",
@@ -53,7 +53,7 @@ export const ABOUT_CONTENT: AboutContent = {
     "Established in 2017 to engineer resilient hydropower, dam safety, and water management systems across Nepal.",
   description:
     "From high-gradient Himalayan river valleys to municipal water networks, our multidisciplinary engineers support public authorities and private developers from feasibility and hydrological modeling through detailed design and construction supervision.",
-  image: "/images/about_engineering_team.jpg",
+  image: "/images/about_engineering_team.avif",
   imageAlt: "HEMS engineers reviewing hydropower site plans and structural drawings",
   ctaLabel: "About HEMS Pvt. Ltd.",
   ctaHref: "/about",
@@ -66,7 +66,7 @@ export const DEFAULT_SERVICES: ServiceItem[] = [
     title: "Hydropower Engineering",
     description:
       "Feasibility studies, headworks and intake layout, penstock alignment, powerhouse civil design, and electro-mechanical coordination for run-of-river and storage schemes.",
-    image: "/images/project_pumped_storage.jpg",
+    image: "/images/project_pumped_storage.avif",
     imageAlt: "Hydropower Engineering",
   },
   {
@@ -74,7 +74,7 @@ export const DEFAULT_SERVICES: ServiceItem[] = [
     title: "Dam Safety & Spillway Design",
     description:
       "Structural stability assessments, spillway gate rehabilitation, stilling basin energy dissipation, and seepage instrumentation for concrete and embankment dams.",
-    image: "/images/project_spillway_weir.jpg",
+    image: "/images/project_spillway_weir.avif",
     imageAlt: "Dam Safety & Spillway Design",
   },
   {
@@ -82,7 +82,7 @@ export const DEFAULT_SERVICES: ServiceItem[] = [
     title: "Hydrology & Flood Modeling",
     description:
       "Catchment rainfall-runoff analysis, glacial lake outburst flood (GLOF) risk evaluation, sediment transport modeling, and probable maximum flood routing.",
-    image: "/images/hero_hydro_dam.jpg",
+    image: "/images/hero_hydro_dam.avif",
     imageAlt: "Hydrology & Flood Modeling",
   },
   {
@@ -90,7 +90,7 @@ export const DEFAULT_SERVICES: ServiceItem[] = [
     title: "Water Supply & Irrigation",
     description:
       "Raw-water intake structures, gravity transmission mains, municipal treatment plant hydraulics, and command-area irrigation canal rehabilitation.",
-    image: "/images/project_water_treatment.jpg",
+    image: "/images/project_water_treatment.avif",
     imageAlt: "Water Supply & Irrigation",
   },
   {
@@ -98,7 +98,7 @@ export const DEFAULT_SERVICES: ServiceItem[] = [
     title: "SCADA & Watershed Telemetry",
     description:
       "Automated river-stage gauging, spillway gate telemetry, powerhouse control systems, and real-time basin monitoring dashboards.",
-    image: "/images/project_scada_control.jpg",
+    image: "/images/project_scada_control.avif",
     imageAlt: "SCADA & Watershed Telemetry",
   },
 ];
@@ -109,7 +109,7 @@ export const DEFAULT_PROJECTS: ProjectItem[] = [
     slug: "upper-trishuli-hydropower-project",
     title: "Upper Trishuli Hydropower Project",
     location: "Rasuwa District, Bagmati Province",
-    image: "/images/project_pumped_storage.jpg",
+    image: "/images/project_pumped_storage.avif",
     imageAlt: "Upper Trishuli Hydropower Project",
     isFeatured: true,
   },
@@ -117,14 +117,14 @@ export const DEFAULT_PROJECTS: ProjectItem[] = [
     slug: "kaligandaki-spillway-rehabilitation",
     title: "Kaligandaki Spillway Rehabilitation",
     location: "Syangja District, Gandaki Province",
-    image: "/images/project_spillway_weir.jpg",
+    image: "/images/project_spillway_weir.avif",
     imageAlt: "Kaligandaki Spillway Rehabilitation",
   },
   {
     slug: "melamchi-basin-water-intake-treatment",
     title: "Melamchi Basin Water Intake & Treatment",
     location: "Sindhupalchok, Bagmati Province",
-    image: "/images/project_water_treatment.jpg",
+    image: "/images/project_water_treatment.avif",
     imageAlt: "Melamchi Basin Water Intake & Treatment",
   },
 ];

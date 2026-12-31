@@ -7,6 +7,7 @@ from .views import (
     AdminAlbumReorderPhotosView,
     AdminAlbumSetCoverView,
     AdminImageUploadView,
+    AdminLogoUploadView,
     AdminPageSectionListView,
     AdminPageSectionUpsertView,
     AdminPhotoDetailView,
@@ -15,6 +16,8 @@ from .views import (
     AdminServiceDetailView,
     AdminServiceListCreateView,
     AdminSettingsView,
+    AdminTeamMemberDetailView,
+    AdminTeamMemberListCreateView,
 )
 
 app_name = 'content'
@@ -49,5 +52,8 @@ urlpatterns = [
         name='admin_page_section_upsert',
     ),
     path('settings/', AdminSettingsView.as_view(), name='admin_settings'),
+    path('settings/logo/', AdminLogoUploadView.as_view(), name='admin_settings_logo'),
+    path('team/', AdminTeamMemberListCreateView.as_view(), name='admin_team_list'),
+    path('team/<int:pk>/', AdminTeamMemberDetailView.as_view(), name='admin_team_detail'),
     path('upload-image/', AdminImageUploadView.as_view(), name='admin_upload_image'),
 ]

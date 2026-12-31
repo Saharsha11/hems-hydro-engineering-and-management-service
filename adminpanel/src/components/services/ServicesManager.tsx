@@ -318,7 +318,7 @@ export function ServicesManager() {
                       <button
                         type="button"
                         onClick={() => handleDelete(service)}
-                        className="font-label text-label-sm text-muted-text hover:text-error cursor-pointer"
+                        className="font-label text-label-sm text-error hover:text-error/80 cursor-pointer"
                       >
                         Delete
                       </button>

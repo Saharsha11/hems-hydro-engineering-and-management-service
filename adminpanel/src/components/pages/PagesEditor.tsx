@@ -3,10 +3,10 @@
 import { useEffect, useState } from "react";
 import {
   AlertCircleIcon,
-  CheckCircleIcon,
   ExternalLinkIcon,
   UploadIcon,
 } from "@/components/Icons";
+import { useToast } from "@/components/ui/ToastProvider";
 import {
   API_BASE_URL,
   fetchPageSections,
@@ -48,7 +48,15 @@ const DEFAULT_SECTIONS: Record<PageKey, Record<string, Record<string, string>>> 
       subheadline:
         "Established in 2017, Hydro Engineering and Management Service Pvt. Ltd. delivers civil, hydraulic, and watershed engineering across Nepal.",
       cta_label: "Discuss a Project",
-      image: "/images/hero_hydro_dam.jpg",
+      image: "/images/hero_hydro_dam.avif",
+    },
+    about: {
+      headline:
+        "Established in 2017 to engineer resilient hydropower, dam safety, and water management systems across Nepal.",
+      description:
+        "From high-gradient Himalayan river valleys to municipal water networks, our multidisciplinary engineers support public authorities and private developers from feasibility and hydrological modeling through detailed design and construction supervision.",
+      cta_label: "About HEMS Pvt. Ltd.",
+      image: "/images/about_engineering_team.avif",
     },
     metrics: {
       stat_1: "840+ MW — Hydropower capacity engineered",
@@ -62,12 +70,18 @@ const DEFAULT_SECTIONS: Record<PageKey, Record<string, Record<string, string>>> 
     },
   },
   about: {
+    hero: {
+      headline:
+        "Engineering Reliable Water & Hydropower Infrastructure Across Nepal Since 2017",
+      subheadline:
+        "Hydro Engineering and Management Service Pvt. Ltd. brings together civil, hydraulic, geotechnical, and hydrological specialists based in Mid-Baneshwor, Kathmandu.",
+      image: "/images/about_engineering_team.avif",
+    },
     mission_vision: {
       mission:
         "To deliver technically rigorous, site-specific hydro engineering and water management solutions that safeguard communities and endure extreme Himalayan hydrology.",
       vision:
         "To set the standard for independent hydropower, dam safety, and watershed engineering consultancy across Nepal and South Asia’s river basins.",
-      image: "/images/about_engineering_team.jpg",
     },
     core_values: {
       val_1: "Engineering Precision — Site-verified hydraulic & structural design",
@@ -91,6 +105,7 @@ const DEFAULT_SECTIONS: Record<PageKey, Record<string, Record<string, string>>> 
 };
 
 export function PagesEditor() {
+  const { showToast } = useToast();
   const [activePage, setActivePage] = useState<PageKey>("home");
   const [sections, setSections] = useState(DEFAULT_SECTIONS);
   const [savingKey, setSavingKey] = useState<string | null>(null);
@@ -124,15 +139,11 @@ export function PagesEditor() {
     try {
       const uploaded = await uploadPageImage(file);
       updateField(page, sectionKey, field, uploaded.url);
-      setBanner({
-        type: "success",
-        text: `Image "${file.name}" uploaded. Click Save to persist it with this section.`,
-      });
+      showToast(`Image "${file.name}" uploaded. Click Save to apply.`, "success");
     } catch (err) {
-      setBanner({
-        type: "error",
-        text: err instanceof Error ? err.message : "Failed to upload image.",
-      });
+      const msg = err instanceof Error ? err.message : "Failed to upload image.";
+      setBanner({ type: "error", text: msg });
+      showToast(msg, "error");
     } finally {
       setUploadingKey(null);
     }
@@ -199,18 +210,11 @@ export function PagesEditor() {
     setBanner(null);
     try {
       await savePageSection(page, sectionKey, sections[page][sectionKey]);
-      setBanner({
-        type: "success",
-        text: `"${label}" changes saved to the database.`,
-      });
+      showToast(`"${label}" changes saved.`, "success");
     } catch (err) {
-      setBanner({
-        type: "error",
-        text:
-          err instanceof Error
-            ? err.message
-            : `Failed to save "${label}".`,
-      });
+      const msg = err instanceof Error ? err.message : `Failed to save "${label}".`;
+      setBanner({ type: "error", text: msg });
+      showToast(msg, "error");
     } finally {
       setSavingKey(null);
     }
@@ -224,18 +228,11 @@ export function PagesEditor() {
       await Promise.all(
         entries.map(([key, content]) => savePageSection(activePage, key, content))
       );
-      setBanner({
-        type: "success",
-        text: `All ${activePage} page sections saved to the database.`,
-      });
+      showToast(`All ${activePage} page sections saved.`, "success");
     } catch (err) {
-      setBanner({
-        type: "error",
-        text:
-          err instanceof Error
-            ? err.message
-            : "Failed to save all sections.",
-      });
+      const msg = err instanceof Error ? err.message : "Failed to save all sections.";
+      setBanner({ type: "error", text: msg });
+      showToast(msg, "error");
     } finally {
       setSavingKey(null);
     }
@@ -281,22 +278,14 @@ export function PagesEditor() {
         </div>
       </section>
 
-      {/* Feedback Banner */}
-      {banner && (
+      {/* Error Feedback Banner */}
+      {banner && banner.type === "error" && (
         <div
-          role={banner.type === "error" ? "alert" : "status"}
-          className={`rounded-sm px-4 py-3 flex items-center justify-between gap-4 ${
-            banner.type === "success"
-              ? "bg-success-container text-on-success-container"
-              : "bg-error-container text-on-error-container"
-          }`}
+          role="alert"
+          className="rounded-sm px-4 py-3 flex items-center justify-between gap-4 bg-error-container text-on-error-container"
         >
           <div className="flex items-center gap-2.5">
-            {banner.type === "success" ? (
-              <CheckCircleIcon className="w-[18px] h-[18px] shrink-0" />
-            ) : (
-              <AlertCircleIcon className="w-[18px] h-[18px] shrink-0" />
-            )}
+            <AlertCircleIcon className="w-[18px] h-[18px] shrink-0" />
             <span className="font-body text-body-sm">{banner.text}</span>
           </div>
           <button
@@ -434,7 +423,7 @@ export function PagesEditor() {
                     aria-label="Hero image path or URL"
                     value={sections.home.hero.image}
                     onChange={(e) => updateField("home", "hero", "image", e.target.value)}
-                    placeholder="/images/hero_hydro_dam.jpg"
+                    placeholder="/images/hero_hydro_dam.avif"
                     className="w-full px-3 py-1.5 rounded-sm border border-outline bg-soft-background font-body text-body-sm text-navy"
                   />
                 </div>
@@ -572,6 +561,111 @@ export function PagesEditor() {
             <div className="lg:col-span-4 flex flex-col gap-2">
               <div className="flex items-center gap-2.5">
                 <span className="font-label text-label-sm text-muted-text uppercase">
+                  Hero Banner
+                </span>
+                <span className="px-2 py-0.5 rounded-sm bg-soft-background border border-outline-variant font-label text-label-sm text-navy">
+                  Published
+                </span>
+              </div>
+              <h2 className="font-headline text-headline-sm text-navy">
+                About Page Hero
+              </h2>
+              <p className="font-body text-body-sm text-muted-text">
+                Main opening banner, headline, description, and background
+                photograph on the About Us page.
+              </p>
+            </div>
+            <div className="lg:col-span-8 flex flex-col gap-5">
+              <div className="flex flex-col gap-1.5">
+                <label className="font-label text-label-sm text-navy">
+                  About Hero Headline
+                </label>
+                <input
+                  type="text"
+                  value={sections.about.hero.headline}
+                  onChange={(e) =>
+                    updateField("about", "hero", "headline", e.target.value)
+                  }
+                  className={inputCls}
+                />
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <label className="font-label text-label-sm text-navy">
+                  About Hero Subheadline
+                </label>
+                <textarea
+                  rows={3}
+                  value={sections.about.hero.subheadline}
+                  onChange={(e) =>
+                    updateField("about", "hero", "subheadline", e.target.value)
+                  }
+                  className={inputCls}
+                />
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <label className="font-label text-label-sm text-navy">
+                  About Hero Image
+                </label>
+                <div className="flex flex-wrap items-center gap-3">
+                  {sections.about.hero.image && (
+                    <img
+                      src={resolveImagePreview(sections.about.hero.image)}
+                      alt="About hero preview"
+                      className="w-16 h-12 object-cover rounded-sm border border-outline-variant shrink-0"
+                    />
+                  )}
+                  <label className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-sm border border-outline bg-background font-label text-label-sm text-navy hover:border-primary transition-colors cursor-pointer shrink-0">
+                    <UploadIcon className="w-4 h-4" />
+                    <span>
+                      {uploadingKey === "about.hero.image"
+                        ? "Uploading..."
+                        : "Upload from Computer"}
+                    </span>
+                    <input
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
+                      disabled={uploadingKey === "about.hero.image"}
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        if (file) {
+                          void handleImageUpload("about", "hero", "image", file);
+                        }
+                        e.target.value = "";
+                      }}
+                      className="sr-only"
+                    />
+                  </label>
+                </div>
+                <input
+                  type="text"
+                  aria-label="About hero image path or URL"
+                  value={sections.about.hero.image ?? ""}
+                  onChange={(e) =>
+                    updateField("about", "hero", "image", e.target.value)
+                  }
+                  placeholder="/images/about_engineering_team.avif"
+                  className="w-full px-3 py-1.5 rounded-sm border border-outline bg-soft-background font-body text-body-sm text-navy"
+                />
+              </div>
+              <div className="flex justify-end">
+                <button
+                  type="button"
+                  disabled={savingKey === "about.hero"}
+                  onClick={() =>
+                    handleSaveSection("about", "hero", "About Page Hero")
+                  }
+                  className="px-4 py-2 rounded-sm bg-primary text-on-primary font-label text-label-sm hover:bg-primary-hover disabled:opacity-60 transition-colors cursor-pointer"
+                >
+                  {savingKey === "about.hero" ? "Saving..." : "Save About Hero"}
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section className="py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div className="lg:col-span-4 flex flex-col gap-2">
+              <div className="flex items-center gap-2.5">
+                <span className="font-label text-label-sm text-muted-text uppercase">
                   Section 01
                 </span>
                 <span className="px-2 py-0.5 rounded-sm bg-soft-background border border-outline-variant font-label text-label-sm text-navy">
@@ -611,56 +705,6 @@ export function PagesEditor() {
                     updateField("about", "mission_vision", "vision", e.target.value)
                   }
                   className={inputCls}
-                />
-              </div>
-              <div className="flex flex-col gap-1.5">
-                <label className="font-label text-label-sm text-navy">
-                  Section Image
-                </label>
-                <div className="flex flex-wrap items-center gap-3">
-                  {sections.about.mission_vision.image && (
-                    <img
-                      src={resolveImagePreview(sections.about.mission_vision.image)}
-                      alt="About section preview"
-                      className="w-16 h-12 object-cover rounded-sm border border-outline-variant shrink-0"
-                    />
-                  )}
-                  <label className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-sm border border-outline bg-background font-label text-label-sm text-navy hover:border-primary transition-colors cursor-pointer shrink-0">
-                    <UploadIcon className="w-4 h-4" />
-                    <span>
-                      {uploadingKey === "about.mission_vision.image"
-                        ? "Uploading..."
-                        : "Upload from Computer"}
-                    </span>
-                    <input
-                      type="file"
-                      accept="image/jpeg,image/png,image/webp,image/gif"
-                      disabled={uploadingKey === "about.mission_vision.image"}
-                      onChange={(e) => {
-                        const file = e.target.files?.[0];
-                        if (file) {
-                          void handleImageUpload(
-                            "about",
-                            "mission_vision",
-                            "image",
-                            file
-                          );
-                        }
-                        e.target.value = "";
-                      }}
-                      className="sr-only"
-                    />
-                  </label>
-                </div>
-                <input
-                  type="text"
-                  aria-label="About image path or URL"
-                  value={sections.about.mission_vision.image ?? ""}
-                  onChange={(e) =>
-                    updateField("about", "mission_vision", "image", e.target.value)
-                  }
-                  placeholder="/images/about_engineering_team.jpg"
-                  className="w-full px-3 py-1.5 rounded-sm border border-outline bg-soft-background font-body text-body-sm text-navy"
                 />
               </div>
               <div className="flex justify-end">

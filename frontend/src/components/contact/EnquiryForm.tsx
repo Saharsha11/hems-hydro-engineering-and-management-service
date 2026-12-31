@@ -8,6 +8,7 @@ import {
   SendIcon,
 } from "@/components/Icons";
 import { Reveal } from "@/components/Reveal";
+import { API_BASE_URL } from "@/lib/api";
 
 const SERVICE_LABELS: Record<string, string> = {
   hydropower: "Hydropower & Pumped Storage enquiry",
@@ -35,10 +36,13 @@ export function EnquiryForm() {
   const [phone, setPhone] = useState("");
   const [subject, setSubject] = useState(initialSubject);
   const [message, setMessage] = useState("");
+  const [website, setWebsite] = useState(""); // honeypot spam field
   const [errors, setErrors] = useState<FieldErrors>({});
+  const [apiError, setApiError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
   const [status, setStatus] = useState<"idle" | "error" | "success">("idle");
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
     const nextErrors: FieldErrors = {};
@@ -50,36 +54,82 @@ export function EnquiryForm() {
       nextErrors.subject = "Please enter a subject for your enquiry.";
     }
     if (!message.trim()) {
-      nextErrors.message = "Please enter a brief message describing your enquiry.";
+      nextErrors.message =
+        "Please enter a brief message describing your enquiry.";
     }
 
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
+      setApiError(null);
       setStatus("error");
       return;
     }
 
     setErrors({});
-    setStatus("success");
-    setName("");
-    setEmail("");
-    setPhone("");
-    setSubject("");
-    setMessage("");
+    setApiError(null);
+    setSubmitting(true);
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/public/enquiries/`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          subject: subject.trim(),
+          message: message.trim(),
+          website,
+        }),
+      });
+
+      if (!response.ok) {
+        let msg = "Unable to submit your enquiry right now. Please try again.";
+        try {
+          const data = (await response.json()) as { detail?: string };
+          if (data.detail) msg = data.detail;
+        } catch {
+          // keep default
+        }
+        setApiError(msg);
+        setStatus("error");
+        return;
+      }
+
+      setStatus("success");
+      setName("");
+      setEmail("");
+      setPhone("");
+      setSubject("");
+      setMessage("");
+      setWebsite("");
+    } catch {
+      setApiError(
+        "Could not reach the server. Please check your connection and try again."
+      );
+      setStatus("error");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   const inputBase =
     "w-full rounded-sm border bg-background px-3.5 py-2.5 font-body text-body-md text-navy placeholder:text-muted-text focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-200";
 
   return (
-    <Reveal variant="fade-left" delay={120} duration={750} className="lg:col-span-7">
+    <Reveal
+      variant="fade-left"
+      delay={120}
+      duration={750}
+      className="lg:col-span-7"
+    >
       <div className="bg-soft-background border border-outline-variant border-t-4 border-t-navy rounded-sm p-8 lg:p-10">
         <div className="flex flex-col gap-1 mb-6 text-left">
           <h2 className="font-headline text-headline-md text-navy">
             Send an Enquiry
           </h2>
           <p className="font-body text-body-sm text-muted-text">
-            Fields marked with <span className="text-error">*</span> are required.
+            Fields marked with <span className="text-error">*</span> are
+            required.
           </p>
         </div>
 
@@ -91,11 +141,11 @@ export function EnquiryForm() {
             <AlertCircleIcon className="w-5 h-5 text-error mt-0.5 shrink-0" />
             <div className="flex flex-col gap-0.5">
               <span className="font-label text-label-md text-on-error-container">
-                Please check the highlighted fields
+                {apiError ? "Submission failed" : "Please check the highlighted fields"}
               </span>
               <p className="font-body text-body-sm text-on-error-container">
-                Enter a valid email address and complete all required fields
-                before submitting your enquiry.
+                {apiError ||
+                  "Enter a valid email address and complete all required fields before submitting your enquiry."}
               </p>
             </div>
           </div>
@@ -113,13 +163,26 @@ export function EnquiryForm() {
               </span>
               <p className="font-body text-body-sm text-on-success-container">
                 Thank you for contacting HEMS. A principal engineer from our
-                Mid-Baneshwor, Kathmandu office will respond within one business day.
+                Mid-Baneshwor, Kathmandu office will respond within one business
+                day.
               </p>
             </div>
           </div>
         )}
 
         <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
+          {/* Honeypot field for bots */}
+          <input
+            type="text"
+            name="website"
+            value={website}
+            onChange={(e) => setWebsite(e.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            className="hidden"
+          />
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <label className="flex flex-col gap-1.5 text-left">
               <span className="font-label text-label-md text-navy">
@@ -228,9 +291,10 @@ export function EnquiryForm() {
             </span>
             <button
               type="submit"
-              className="group inline-flex items-center justify-center gap-2 px-6 py-3 rounded-sm bg-accent text-on-accent font-label text-label-lg hover:brightness-95 transition-all duration-300 ease-out cursor-pointer"
+              disabled={submitting}
+              className="group inline-flex items-center justify-center gap-2 px-6 py-3 rounded-sm bg-accent text-on-accent font-label text-label-lg hover:brightness-95 disabled:opacity-60 transition-all duration-300 ease-out cursor-pointer"
             >
-              <span>Send Enquiry</span>
+              <span>{submitting ? "Sending..." : "Send Enquiry"}</span>
               <SendIcon className="w-[18px] h-[18px] transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </button>
           </div>

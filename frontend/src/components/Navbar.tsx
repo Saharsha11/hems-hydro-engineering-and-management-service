@@ -24,6 +24,14 @@ interface TopBarData {
   phone: string;
   facebookUrl: string;
   linkedinUrl: string;
+  logoUrl: string;
+}
+
+function resolveLogoUrl(value: string | undefined): string {
+  if (!value) return "/hems_logo.svg?v=2";
+  if (value.startsWith("http://") || value.startsWith("https://")) return value;
+  if (value.startsWith("/media/")) return `${API_BASE_URL}${value}`;
+  return value;
 }
 
 interface NavbarProps {
@@ -40,13 +48,14 @@ export function Navbar({ siteInfo, links, activeHref }: NavbarProps) {
     phone: siteInfo.phone,
     facebookUrl: DEFAULT_FACEBOOK_URL,
     linkedinUrl: DEFAULT_LINKEDIN_URL,
+    logoUrl: "/hems_logo.svg?v=2",
   });
   const pathname = usePathname();
   const currentHref = activeHref ?? pathname;
 
   useEffect(() => {
     let active = true;
-    fetch(`${API_BASE_URL}/api/public/settings/`)
+    fetch(`${API_BASE_URL}/api/public/settings/`, { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
       .then((data: Record<string, string> | null) => {
         if (!active || !data) return;
@@ -55,6 +64,9 @@ export function Navbar({ siteInfo, links, activeHref }: NavbarProps) {
           phone: data.company_phone?.trim() || prev.phone,
           facebookUrl: data.social_facebook?.trim() || prev.facebookUrl,
           linkedinUrl: data.social_linkedin?.trim() || prev.linkedinUrl,
+          logoUrl: data.company_logo?.trim()
+            ? resolveLogoUrl(data.company_logo.trim())
+            : prev.logoUrl,
         }));
       })
       .catch(() => {
@@ -66,7 +78,7 @@ export function Navbar({ siteInfo, links, activeHref }: NavbarProps) {
   }, []);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => setScrolled(window.scrollY > 36);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -82,20 +94,9 @@ export function Navbar({ siteInfo, links, activeHref }: NavbarProps) {
   }, [mobileOpen]);
 
   return (
-    <header
-      className={`sticky top-0 z-30 bg-background border-b border-outline-variant transition-shadow duration-200 ease-out ${
-        scrolled ? "shadow-md shadow-navy/10" : "shadow-none"
-      }`}
-    >
-      {/* Top Info Bar (hides smoothly on scroll) */}
-      <div
-        className={`bg-navy text-on-navy transition-all duration-300 ease-out overflow-hidden ${
-          scrolled
-            ? "max-h-0 opacity-0 -translate-y-full border-b-0"
-            : "max-h-16 opacity-100 translate-y-0 border-b border-on-navy/10"
-        }`}
-        aria-hidden={scrolled}
-      >
+    <>
+      {/* Top Info Bar (scrolls away cleanly above the sticky navbar — zero jitter) */}
+      <div className="bg-navy text-on-navy border-b border-on-navy/10">
         <div className="max-w-7xl mx-auto px-6 py-2 flex items-center justify-between gap-4 text-[13px] leading-4">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1 min-w-0">
             <span className="inline-flex items-center gap-1.5 text-on-navy/90 truncate">
@@ -138,6 +139,12 @@ export function Navbar({ siteInfo, links, activeHref }: NavbarProps) {
         </div>
       </div>
 
+      <header
+        className={`sticky top-0 z-30 bg-background border-b border-outline-variant transition-shadow duration-200 ease-out ${
+          scrolled ? "shadow-md shadow-navy/10" : "shadow-none"
+        }`}
+      >
+
       <div className="max-w-7xl mx-auto px-6 py-2 flex items-center justify-between gap-6">
         <div className="flex items-center lg:flex-1">
           <Link
@@ -146,7 +153,7 @@ export function Navbar({ siteInfo, links, activeHref }: NavbarProps) {
             className="inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
           >
             <img
-              src="/hems_logo.svg?v=2"
+              src={topBar.logoUrl}
               alt={siteInfo.fullName}
               width={86}
               height={72}
@@ -223,7 +230,7 @@ export function Navbar({ siteInfo, links, activeHref }: NavbarProps) {
           <div className="flex flex-col gap-6">
             <div className="flex items-center justify-between pb-4 border-b border-outline-variant">
               <img
-                src="/hems_logo.svg?v=2"
+                src={topBar.logoUrl}
                 alt={siteInfo.fullName}
                 width={58}
                 height={48}
@@ -275,5 +282,6 @@ export function Navbar({ siteInfo, links, activeHref }: NavbarProps) {
         </aside>
       </div>
     </header>
+    </>
   );
 }

@@ -11,7 +11,7 @@ export const ABOUT_HERO_CONTENT: PageHeroContent = {
   headline: "About Hydro Engineering & Management Service",
   description:
     "An independent civil, hydraulic, and water infrastructure consultancy established in 2017 in Kathmandu Valley, Nepal.",
-  image: "/images/about_engineering_team.jpg",
+  image: "/images/about_engineering_team.avif",
   imageAlt: "HEMS engineering team reviewing hydro project plans at site",
 };
 
@@ -21,7 +21,7 @@ export const COMPANY_STORY_CONTENT: CompanyStoryContent = {
     "Hydro Engineering and Management Service Pvt. Ltd. (HEMS) was founded in 2017 by practicing hydraulic and structural engineers to address the technical realities of Nepal’s steep river basins, monsoon sediment loads, and seismic terrain.",
     "Operating from Mid-Baneshwor, Kathmandu, our multidisciplinary team partners with public utilities, provincial water boards, and independent power producers across feasibility studies, detailed engineering design, and construction supervision.",
   ],
-  image: "/images/project_pumped_storage.jpg",
+  image: "/images/project_pumped_storage.avif",
   imageAlt: "Hydropower headworks and steep mountain valley in Nepal",
 };
 
@@ -86,19 +86,19 @@ export const DEFAULT_TEAM_MEMBERS: TeamMemberItem[] = [
   {
     name: "Swayambhu Shakya",
     position: "Managing Director / Sr. Hydropower Engineer",
-    photo: "/images/team_rajesh_shrestha.jpg",
+    photo: "/images/team_rajesh_shrestha.avif",
     photoAlt: "Swayambhu Shakya, Managing Director / Sr. Hydropower Engineer",
   },
   {
     name: "Er. Anita Gurung",
     position: "Head of Hydrology & Water Resources",
-    photo: "/images/team_anita_gurung.jpg",
+    photo: "/images/team_anita_gurung.avif",
     photoAlt: "Er. Anita Gurung, Head of Hydrology & Water Resources",
   },
   {
     name: "Er. Bikram Adhikari",
     position: "Principal Geotechnical & Dam Safety Engineer",
-    photo: "/images/team_bikram_adhikari.jpg",
+    photo: "/images/team_bikram_adhikari.avif",
     photoAlt: "Er. Bikram Adhikari, Principal Geotechnical & Dam Safety Engineer",
   },
 ];

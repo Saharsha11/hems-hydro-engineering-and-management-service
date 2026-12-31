@@ -22,10 +22,18 @@ import {
   WorkIcon,
 } from "@/components/Icons";
 import {
+  API_BASE_URL,
   clearSession,
   fetchCurrentUser,
   type AdminUser,
 } from "@/lib/api";
+
+function resolveLogoUrl(value: string | undefined): string {
+  if (!value) return "/hems_logo.svg";
+  if (value.startsWith("http://") || value.startsWith("https://")) return value;
+  if (value.startsWith("/media/")) return `${API_BASE_URL}${value}`;
+  return value;
+}
 
 const WEBSITE_HOME_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
@@ -38,7 +46,7 @@ const NAV_ITEMS = [
   { label: "Vacancies", href: "/vacancies", icon: WorkIcon },
   { label: "Applications", href: "/applications", icon: AssignmentIcon },
   { label: "Gallery", href: "/gallery", icon: GalleryIcon },
-  { label: "Team", href: "/dashboard#team", icon: GroupIcon },
+  { label: "Team", href: "/team", icon: GroupIcon },
   { label: "Enquiries", href: "/enquiries", icon: MailIcon },
   { label: "Users", href: "/users", icon: ManageAccountsIcon },
   { label: "Settings", href: "/settings", icon: SettingsIcon },
@@ -69,6 +77,23 @@ export function AdminShell({ children }: AdminShellProps) {
   const [user, setUser] = useState<AdminUser | null>(null);
   const [checking, setChecking] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [logoUrl, setLogoUrl] = useState("/hems_logo.svg");
+
+  useEffect(() => {
+    let active = true;
+    fetch(`${API_BASE_URL}/api/public/settings/`, { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: Record<string, string> | null) => {
+        if (!active || !data?.company_logo) return;
+        setLogoUrl(resolveLogoUrl(data.company_logo.trim()));
+      })
+      .catch(() => {
+        // Keep default logo
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     if (!mobileMenuOpen) return;
@@ -124,7 +149,7 @@ export function AdminShell({ children }: AdminShellProps) {
           <Link href="/dashboard" className="flex items-center gap-3 px-2">
             <div className="bg-background rounded-sm p-1 shrink-0">
               <img
-                src="/hems_logo.svg"
+                src={logoUrl}
                 alt="HEMS logo"
                 width={36}
                 height={30}
@@ -211,7 +236,7 @@ export function AdminShell({ children }: AdminShellProps) {
               >
                 <div className="bg-background rounded-sm p-1 shrink-0">
                   <img
-                    src="/hems_logo.svg"
+                    src={logoUrl}
                     alt="HEMS logo"
                     width={36}
                     height={30}
@@ -284,8 +309,8 @@ export function AdminShell({ children }: AdminShellProps) {
 
       {/* Main Workspace */}
       <div className="flex-1 flex flex-col min-w-0 lg:pl-64">
-        {/* Slim White Top Bar */}
-        <header className="bg-background border-b border-outline-variant px-4 sm:px-8 py-3 flex items-center justify-between gap-4 sm:gap-6">
+        {/* Fixed Slim White Top Bar */}
+        <header className="fixed top-0 left-0 right-0 lg:left-64 z-20 h-[65px] bg-background border-b border-outline-variant px-4 sm:px-8 flex items-center justify-between gap-4 sm:gap-6">
           <div className="relative w-full max-w-md">
             <SearchIcon className="w-[18px] h-[18px] text-muted-text absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
@@ -322,7 +347,7 @@ export function AdminShell({ children }: AdminShellProps) {
 
         <main
           id="overview"
-          className="flex-1 bg-background px-4 sm:px-8 py-8 sm:py-10 flex flex-col gap-10"
+          className="flex-1 bg-background pt-[calc(65px+2rem)] sm:pt-[calc(65px+2.5rem)] px-4 sm:px-8 pb-8 sm:pb-10 flex flex-col gap-10"
         >
           {children(user)}
         </main>

@@ -14,27 +14,35 @@ interface FooterProps {
 
 interface DynamicFooterInfo {
   fullName: string;
+  footerSummary: string;
   addressLines: string[];
   email: string;
   phone: string;
+  officeHours: string;
+  copyright: string;
 }
 
 export function Footer({ siteInfo, links }: FooterProps) {
   const [info, setInfo] = useState<DynamicFooterInfo>({
     fullName: siteInfo.fullName,
+    footerSummary: siteInfo.footerSummary,
     addressLines: siteInfo.addressLines,
     email: siteInfo.email,
     phone: siteInfo.phone,
+    officeHours: siteInfo.officeHours,
+    copyright: siteInfo.copyright,
   });
 
   useEffect(() => {
     let active = true;
-    fetch(`${API_BASE_URL}/api/public/settings/`)
+    fetch(`${API_BASE_URL}/api/public/settings/`, { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
       .then((data: Record<string, string> | null) => {
         if (!active || !data) return;
         setInfo((prev) => ({
           fullName: data.company_legal_name?.trim() || prev.fullName,
+          footerSummary:
+            data.company_footer_summary?.trim() || prev.footerSummary,
           addressLines: data.company_address?.trim()
             ? data.company_address
                 .split(/\r?\n/)
@@ -43,6 +51,8 @@ export function Footer({ siteInfo, links }: FooterProps) {
             : prev.addressLines,
           email: data.company_email?.trim() || prev.email,
           phone: data.company_phone?.trim() || prev.phone,
+          officeHours: data.company_office_hours?.trim() || prev.officeHours,
+          copyright: data.company_copyright?.trim() || prev.copyright,
         }));
       })
       .catch(() => {
@@ -61,7 +71,7 @@ export function Footer({ siteInfo, links }: FooterProps) {
             {info.fullName}
           </span>
           <p className="font-body text-body-sm text-on-navy/80">
-            {siteInfo.footerSummary}
+            {info.footerSummary}
           </p>
         </div>
 
@@ -111,7 +121,7 @@ export function Footer({ siteInfo, links }: FooterProps) {
             </a>
           </p>
           <p className="font-body text-body-sm text-on-navy/70">
-            {siteInfo.officeHours}
+            {info.officeHours}
           </p>
         </div>
       </div>
@@ -119,7 +129,7 @@ export function Footer({ siteInfo, links }: FooterProps) {
       <div className="border-t border-on-navy/15">
         <div className="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between gap-4">
           <p className="font-body text-body-sm text-on-navy/70">
-            {siteInfo.copyright}
+            {info.copyright}
           </p>
         </div>
       </div>

@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Archivo, Manrope, Source_Sans_3 } from "next/font/google";
 import { Footer } from "@/components/Footer";
@@ -39,7 +40,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${archivo.variable} ${sourceSans3.variable} ${manrope.variable} antialiased`}
     >
       <body className="bg-background text-body-text font-body antialiased min-h-screen flex flex-col">
-        <Navbar siteInfo={SITE_INFO} links={NAV_LINKS} />
+        <Suspense fallback={<div className="h-[116px] bg-background border-b border-outline-variant" />}>
+          <Navbar siteInfo={SITE_INFO} links={NAV_LINKS} />
+        </Suspense>
         <main className="flex-1">{children}</main>
         <Footer siteInfo={SITE_INFO} links={FOOTER_LINKS} />
       </body>

@@ -4,10 +4,10 @@ import { useEffect, useMemo, useState, type FormEvent } from "react";
 import {
   AlertCircleIcon,
   AssignmentIcon,
-  CheckCircleIcon,
   DownloadIcon,
   SearchIcon,
 } from "@/components/Icons";
+import { useToast } from "@/components/ui/ToastProvider";
 import {
   deleteApplication,
   downloadApplicationCV,
@@ -69,6 +69,7 @@ interface ApplicationsManagerProps {
 }
 
 export function ApplicationsManager({ currentUser }: ApplicationsManagerProps) {
+  const { showToast } = useToast();
   const [applications, setApplications] = useState<AdminApplication[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -165,7 +166,8 @@ export function ApplicationsManager({ currentUser }: ApplicationsManagerProps) {
       setApplications((prev) =>
         prev.map((a) => (a.id === updated.id ? updated : a))
       );
-      setSuccess("Candidate status and internal notes updated.");
+      setSuccess(null);
+      showToast("Candidate status and notes updated.", "success");
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Failed to save decision."
@@ -194,7 +196,8 @@ export function ApplicationsManager({ currentUser }: ApplicationsManagerProps) {
         setEditStatus("new");
         setEditNotes("");
       }
-      setSuccess(`Removed ${selectedApp.name}'s application.`);
+      setSuccess(null);
+      showToast(`Removed ${selectedApp.name}'s application.`, "success");
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Failed to delete application."
@@ -476,15 +479,7 @@ export function ApplicationsManager({ currentUser }: ApplicationsManagerProps) {
               </div>
             )}
 
-            {success && (
-              <div
-                role="status"
-                className="bg-success-container text-on-success-container rounded-sm px-4 py-3 flex items-center gap-2.5"
-              >
-                <CheckCircleIcon className="w-[18px] h-[18px] shrink-0" />
-                <span className="font-body text-body-sm">{success}</span>
-              </div>
-            )}
+            {success && null}
 
             {confirmDelete && (
               <div

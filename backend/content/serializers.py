@@ -3,7 +3,8 @@ import json
 from django.utils.text import slugify
 from rest_framework import serializers
 
-from .models import Album, PageSection, Photo, Project, Service
+from .models import Album, PageSection, Photo, Project, ProjectPhoto, Service, Setting, TeamMember
+from .validators import convert_to_avif, validate_uploaded_image
 
 
 class ServiceSerializer(serializers.ModelSerializer):
@@ -24,6 +25,12 @@ class ServiceSerializer(serializers.ModelSerializer):
             'key_tasks': {'required': False},
             'image': {'required': False, 'allow_null': True},
         }
+
+    def validate_image(self, value):
+        if value is None:
+            return value
+        validate_uploaded_image(value, max_mb=10, is_logo=False)
+        return convert_to_avif(value)
 
     def validate_key_tasks(self, value):
         if isinstance(value, str):
@@ -99,6 +106,12 @@ class ProjectSerializer(serializers.ModelSerializer):
             'cover_image': {'required': False, 'allow_null': True},
         }
 
+    def validate_cover_image(self, value):
+        if value is None:
+            return value
+        validate_uploaded_image(value, max_mb=10, is_logo=False)
+        return convert_to_avif(value)
+
     def _build_unique_slug(self, title, exclude_pk=None):
         base = slugify(title) or 'project'
         slug = base
@@ -160,6 +173,12 @@ class AlbumSerializer(serializers.ModelSerializer):
             'cover_image': {'required': False, 'allow_null': True},
         }
 
+    def validate_cover_image(self, value):
+        if value is None:
+            return value
+        validate_uploaded_image(value, max_mb=10, is_logo=False)
+        return convert_to_avif(value)
+
     def _build_unique_slug(self, title, exclude_pk=None):
         base = slugify(title) or 'album'
         slug = base
@@ -184,3 +203,48 @@ class AlbumSerializer(serializers.ModelSerializer):
                 exclude_pk=instance.pk,
             )
         return super().update(instance, validated_data)
+
+
+class ProjectPhotoSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ProjectPhoto
+        fields = ('id', 'project', 'image', 'caption', 'sort_order')
+        read_only_fields = ('id',)
+
+
+class PublicProjectSerializer(serializers.ModelSerializer):
+    photos = ProjectPhotoSerializer(many=True, read_only=True)
+
+    class Meta:
+        model = Project
+        fields = (
+            'id',
+            'title',
+            'slug',
+            'type',
+            'location',
+            'client',
+            'capacity',
+            'year',
+            'status',
+            'overview',
+            'scope',
+            'cover_image',
+            'is_featured',
+            'photos',
+        )
+
+
+class TeamMemberSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = TeamMember
+        fields = ('id', 'name', 'position', 'photo', 'sort_order')
+        extra_kwargs = {
+            'photo': {'required': False, 'allow_null': True},
+        }
+
+    def validate_photo(self, value):
+        if value is None:
+            return value
+        validate_uploaded_image(value, max_mb=10, is_logo=False)
+        return convert_to_avif(value)

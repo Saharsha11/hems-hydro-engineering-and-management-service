@@ -1,11 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState, type FormEvent } from "react";
-import {
-  AlertCircleIcon,
-  CheckCircleIcon,
-  MailIcon,
-} from "@/components/Icons";
+import { AlertCircleIcon, MailIcon } from "@/components/Icons";
+import { useToast } from "@/components/ui/ToastProvider";
 import {
   deleteEnquiry,
   fetchEnquiries,
@@ -28,6 +25,7 @@ function formatTimestamp(iso: string): string {
 }
 
 export function EnquiriesManager() {
+  const { showToast } = useToast();
   const [enquiries, setEnquiries] = useState<AdminEnquiry[]>([]);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<EnquiryTab>("inbox");
@@ -101,7 +99,8 @@ export function EnquiriesManager() {
       setEnquiries((prev) =>
         prev.map((e) => (e.id === updated.id ? updated : e))
       );
-      setSuccess(updated.is_read ? "Marked as read." : "Marked as unread.");
+      setSuccess(null);
+      showToast(updated.is_read ? "Marked as read." : "Marked as unread.", "success");
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Failed to update enquiry."
@@ -122,7 +121,8 @@ export function EnquiriesManager() {
       setEnquiries(remaining);
       setSelectedId(remaining[0]?.id ?? null);
       setConfirmDelete(false);
-      setSuccess("Enquiry deleted permanently.");
+      setSuccess(null);
+      showToast("Enquiry deleted permanently.", "success");
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Failed to delete enquiry."
@@ -161,9 +161,8 @@ export function EnquiriesManager() {
     }
 
     window.location.href = mailtoHref;
-    setSuccess(
-      `Opened email draft to ${selectedEnquiry.email} and marked enquiry as read.`
-    );
+    setSuccess(null);
+    showToast(`Opened email draft to ${selectedEnquiry.email}.`, "success");
     setReplyText("");
   }
 
@@ -375,15 +374,7 @@ export function EnquiriesManager() {
                     <span className="font-body text-body-sm">{error}</span>
                   </div>
                 )}
-                {success && (
-                  <div
-                    role="status"
-                    className="bg-success-container text-on-success-container rounded-sm px-4 py-2.5 flex items-center gap-2"
-                  >
-                    <CheckCircleIcon className="w-[18px] h-[18px] shrink-0" />
-                    <span className="font-body text-body-sm">{success}</span>
-                  </div>
-                )}
+                {success && null}
 
                 <label
                   htmlFor="reply-text"

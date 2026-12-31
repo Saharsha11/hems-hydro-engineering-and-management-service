@@ -456,6 +456,14 @@ export async function fetchAlbums(): Promise<AdminAlbum[]> {
   return (await response.json()) as AdminAlbum[];
 }
 
+export async function fetchAlbum(id: number): Promise<AdminAlbum> {
+  const response = await apiFetch(`/api/admin/albums/${id}/`);
+  if (!response.ok) {
+    throw new Error(`Failed to load album (${response.status})`);
+  }
+  return (await response.json()) as AdminAlbum;
+}
+
 export async function createAlbum(
   payload: Partial<
     Pick<
@@ -609,6 +617,14 @@ export async function fetchVacancies(): Promise<AdminVacancy[]> {
     throw new Error(`Failed to load vacancies (${response.status})`);
   }
   return (await response.json()) as AdminVacancy[];
+}
+
+export async function fetchVacancy(id: number): Promise<AdminVacancy> {
+  const response = await apiFetch(`/api/admin/vacancies/${id}/`);
+  if (!response.ok) {
+    throw new Error(`Failed to load vacancy (${response.status})`);
+  }
+  return (await response.json()) as AdminVacancy;
 }
 
 export async function createVacancy(
@@ -892,4 +908,81 @@ export async function uploadPageImage(file: File): Promise<{
     throw new Error(message);
   }
   return (await response.json()) as { url: string; absolute_url: string };
+}
+
+export async function uploadBrandLogo(file: File): Promise<{
+  url: string;
+  absolute_url: string;
+}> {
+  const formData = new FormData();
+  formData.append("logo", file);
+  const response = await apiFetch("/api/admin/settings/logo/", {
+    method: "POST",
+    body: formData,
+  });
+  if (!response.ok) {
+    let message = `Failed to upload logo (${response.status})`;
+    try {
+      const data = (await response.json()) as { detail?: string };
+      if (data.detail) message = data.detail;
+    } catch {
+      // keep fallback
+    }
+    throw new Error(message);
+  }
+  return (await response.json()) as { url: string; absolute_url: string };
+}
+
+export interface AdminTeamMember {
+  id: number;
+  name: string;
+  position: string;
+  photo: string | null;
+  sort_order: number;
+}
+
+export async function fetchTeamMembers(): Promise<AdminTeamMember[]> {
+  const response = await apiFetch("/api/admin/team/");
+  if (!response.ok) {
+    throw new Error(`Failed to load team members (${response.status})`);
+  }
+  return (await response.json()) as AdminTeamMember[];
+}
+
+export async function createTeamMember(
+  formData: FormData
+): Promise<AdminTeamMember> {
+  const response = await apiFetch("/api/admin/team/", {
+    method: "POST",
+    body: formData,
+  });
+  if (!response.ok) {
+    const detail = await response.text();
+    throw new Error(detail || `Failed to create team member (${response.status})`);
+  }
+  return (await response.json()) as AdminTeamMember;
+}
+
+export async function updateTeamMember(
+  id: number,
+  formData: FormData
+): Promise<AdminTeamMember> {
+  const response = await apiFetch(`/api/admin/team/${id}/`, {
+    method: "PATCH",
+    body: formData,
+  });
+  if (!response.ok) {
+    const detail = await response.text();
+    throw new Error(detail || `Failed to update team member (${response.status})`);
+  }
+  return (await response.json()) as AdminTeamMember;
+}
+
+export async function deleteTeamMember(id: number): Promise<void> {
+  const response = await apiFetch(`/api/admin/team/${id}/`, {
+    method: "DELETE",
+  });
+  if (!response.ok) {
+    throw new Error(`Failed to delete team member (${response.status})`);
+  }
 }

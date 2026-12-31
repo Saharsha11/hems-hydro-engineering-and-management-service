@@ -3,10 +3,10 @@
 import { useEffect, useState, type FormEvent } from "react";
 import {
   AlertCircleIcon,
-  CheckCircleIcon,
   UserPlusIcon,
   WarningIcon,
 } from "@/components/Icons";
+import { useToast } from "@/components/ui/ToastProvider";
 import {
   createUser,
   deleteUser,
@@ -37,6 +37,7 @@ interface UsersManagerProps {
 }
 
 export function UsersManager({ currentUser }: UsersManagerProps) {
+  const { showToast } = useToast();
   const isAdmin = currentUser.is_superuser || currentUser.role === "admin";
 
   const [users, setUsers] = useState<AdminManagedUser[]>([]);
@@ -102,10 +103,12 @@ export function UsersManager({ currentUser }: UsersManagerProps) {
     try {
       const updated = await updateUser(user.id, { is_active: !user.is_active });
       setUsers((prev) => prev.map((u) => (u.id === updated.id ? updated : u)));
-      setSuccess(
+      setSuccess(null);
+      showToast(
         `${updated.name || updated.email} is now ${
           updated.is_active ? "active" : "inactive"
-        }.`
+        }.`,
+        "success"
       );
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to update user.");
@@ -120,8 +123,10 @@ export function UsersManager({ currentUser }: UsersManagerProps) {
     try {
       await deleteUser(pendingDelete.id);
       setUsers((prev) => prev.filter((u) => u.id !== pendingDelete.id));
-      setSuccess(
-        `Removed access for ${pendingDelete.name || pendingDelete.email}.`
+      setSuccess(null);
+      showToast(
+        `Removed access for ${pendingDelete.name || pendingDelete.email}.`,
+        "success"
       );
       setPendingDelete(null);
     } catch (err) {
@@ -159,8 +164,10 @@ export function UsersManager({ currentUser }: UsersManagerProps) {
       setEmail("");
       setRole("editor");
       setPassword("");
-      setSuccess(
-        `Created account for ${created.name} (${ROLE_LABELS[created.role]}).`
+      setSuccess(null);
+      showToast(
+        `Created account for ${created.name} (${ROLE_LABELS[created.role]}).`,
+        "success"
       );
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to create user.");
@@ -308,7 +315,7 @@ export function UsersManager({ currentUser }: UsersManagerProps) {
                             <button
                               type="button"
                               onClick={() => setPendingDelete(u)}
-                              className="font-label text-label-sm text-muted-text hover:text-error cursor-pointer"
+                              className="font-label text-label-sm text-error hover:text-error/80 cursor-pointer"
                             >
                               Remove
                             </button>
@@ -358,15 +365,7 @@ export function UsersManager({ currentUser }: UsersManagerProps) {
             </div>
           )}
 
-          {success && (
-            <div
-              role="status"
-              className="bg-success-container text-on-success-container rounded-sm px-4 py-3 flex items-center gap-2.5"
-            >
-              <CheckCircleIcon className="w-[18px] h-[18px] shrink-0" />
-              <span className="font-body text-body-sm">{success}</span>
-            </div>
-          )}
+          {success && null}
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="flex flex-col gap-1.5">

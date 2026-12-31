@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Archivo, Manrope, Source_Sans_3 } from "next/font/google";
+import { ToastProvider } from "@/components/ui/ToastProvider";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -34,7 +35,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${archivo.variable} ${sourceSans3.variable} ${manrope.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-body">{children}</body>
+      <body className="min-h-full flex flex-col font-body">
+        <ToastProvider>{children}</ToastProvider>
+      </body>
     </html>
   );
 }

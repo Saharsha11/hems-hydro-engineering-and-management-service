@@ -46,21 +46,21 @@ const DEFAULT_RELATED_PROJECTS: ServiceRelatedProject[] = [
     title: "Upper Trishuli-3B Peaking Run-of-River",
     summary:
       "Detailed engineering design of headworks, 3.8 km headrace tunnel, and surface powerhouse structures.",
-    image: "/images/project_pumped_storage.jpg",
+    image: "/images/project_pumped_storage.avif",
     imageAlt: "Upper Trishuli-3B Peaking Run-of-River hydropower site",
   },
   {
     slug: "kulekhani-spillway",
     region: "Makwanpur, Bagmati Province",
     title: "Kulekhani Spillway & Intake Rehabilitation",
-    image: "/images/project_spillway_weir.jpg",
+    image: "/images/project_spillway_weir.avif",
     imageAlt: "Kulekhani Spillway and Intake Rehabilitation",
   },
   {
     slug: "marshyangdi-cascade",
     region: "Lamjung, Gandaki Province",
     title: "Marshyangdi Cascade Headworks & Telemetry",
-    image: "/images/project_scada_control.jpg",
+    image: "/images/project_scada_control.avif",
     imageAlt: "Marshyangdi Basin Telemetry and Headworks Study",
   },
 ];
@@ -98,7 +98,7 @@ const HYDROPOWER_DETAIL: ServiceFullDetail = {
   navLabel: "Hydropower & Pumped Storage",
   heroDescription:
     "End-to-end civil, hydraulic, and geotechnical engineering for run-of-river, peaking, and pumped storage schemes across Nepal’s river basins.",
-  heroImage: "/images/project_pumped_storage.jpg",
+  heroImage: "/images/project_pumped_storage.avif",
   heroImageAlt: "Hydropower headworks and steep Himalayan river valley in Nepal",
   overviewHeadline:
     "Engineered for steep Himalayan gradients, seasonal monsoon flows, and high sediment loads.",
@@ -153,19 +153,19 @@ const HYDROPOWER_DETAIL: ServiceFullDetail = {
   approachSteps: DEFAULT_APPROACH_STEPS,
   gallery: [
     {
-      image: "/images/hero_hydro_dam.jpg",
+      image: "/images/hero_hydro_dam.avif",
       alt: "Concrete hydroelectric dam and spillway gates in a Himalayan river gorge",
       caption:
         "Concrete gravity diversion structure and gated spillway engineered for monsoon flood passage.",
     },
     {
-      image: "/images/project_spillway_weir.jpg",
+      image: "/images/project_spillway_weir.avif",
       alt: "Spillway weir and stilling basin during hydraulic inspection",
       caption:
         "Stilling basin and radial gate inspection during pre-monsoon readiness checks.",
     },
     {
-      image: "/images/about_engineering_team.jpg",
+      image: "/images/about_engineering_team.avif",
       alt: "HEMS engineers reviewing hydropower design drawings",
       caption:
         "Lead civil and hydraulic engineers reviewing headworks reinforcement details in Kathmandu.",
@@ -228,13 +228,13 @@ export const SERVICE_FULL_DETAILS: ServiceFullDetail[] =
           caption: `${service.title} field scope and engineering infrastructure context.`,
         },
         {
-          image: "/images/project_spillway_weir.jpg",
+          image: "/images/project_spillway_weir.avif",
           alt: "Spillway weir and stilling basin during hydraulic inspection",
           caption:
             "Field inspection and hydraulic verification supporting pre-monsoon readiness.",
         },
         {
-          image: "/images/about_engineering_team.jpg",
+          image: "/images/about_engineering_team.avif",
           alt: "HEMS engineers reviewing design drawings",
           caption:
             "Senior civil and hydraulic engineers reviewing technical drawings in Kathmandu.",

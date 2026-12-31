@@ -18,7 +18,7 @@ export default function AdminSignInPage() {
       <div className="lg:col-span-6 relative bg-navy flex flex-col justify-between min-h-80 lg:min-h-screen border-r border-outline-variant">
         <div className="flex-1 overflow-hidden">
           <img
-            src="/images/hero_hydro_dam.jpg"
+            src="/images/hero_hydro_dam.avif"
             alt="Hydropower dam headworks in Nepal"
             className="w-full h-full object-cover"
           />

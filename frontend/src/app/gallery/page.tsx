@@ -1,12 +1,5 @@
 import type { Metadata } from "next";
-import { AlbumGridSection } from "@/components/gallery/AlbumGridSection";
-import { FeaturedAlbumCard } from "@/components/gallery/FeaturedAlbumCard";
-import { GalleryHeader } from "@/components/gallery/GalleryHeader";
-import {
-  ALBUM_FILTERS,
-  DEFAULT_ALBUMS,
-  FEATURED_ALBUM,
-} from "@/data/gallery";
+import { DynamicGallery } from "@/components/gallery/DynamicGallery";
 
 export const metadata: Metadata = {
   title: "HEMS — Gallery",
@@ -15,11 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function GalleryPage() {
-  return (
-    <>
-      <GalleryHeader />
-      <FeaturedAlbumCard album={FEATURED_ALBUM} />
-      <AlbumGridSection albums={DEFAULT_ALBUMS} filters={ALBUM_FILTERS} />
-    </>
-  );
+  return <DynamicGallery />;
 }

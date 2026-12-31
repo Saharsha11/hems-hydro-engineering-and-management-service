@@ -3,28 +3,28 @@ import type { ProjectFullDetail, ProjectGalleryItem } from "@/types/content";
 
 const DEFAULT_GALLERY: ProjectGalleryItem[] = [
   {
-    image: "/images/project_spillway_weir.jpg",
+    image: "/images/project_spillway_weir.avif",
     alt: "Radial spillway gates and stilling basin apron during flow testing",
     caption:
       "Radial spillway gates and stilling basin apron during dry-season hydraulic testing.",
     colSpan: "md:col-span-7",
   },
   {
-    image: "/images/project_pumped_storage.jpg",
+    image: "/images/project_pumped_storage.avif",
     alt: "Powerhouse switchyard and steep valley alignment",
     caption:
       "Powerhouse switchyard and penstock alignment downstream of the headworks.",
     colSpan: "md:col-span-5",
   },
   {
-    image: "/images/about_engineering_team.jpg",
+    image: "/images/about_engineering_team.avif",
     alt: "HEMS engineers reviewing structural drawings at site",
     caption:
       "Principal engineers reviewing as-built structural reinforcement drawings.",
     colSpan: "md:col-span-5",
   },
   {
-    image: "/images/project_scada_control.jpg",
+    image: "/images/project_scada_control.avif",
     alt: "Automated headworks gate telemetry and SCADA control desk",
     caption:
       "Automated headworks gate telemetry and real-time discharge monitoring desk.",
@@ -36,7 +36,7 @@ const UPPER_MARSHYANGDI_DETAIL: ProjectFullDetail = {
   slug: "upper-marshyangdi-headworks",
   title: "Upper Marshyangdi Concrete Headworks & Desander",
   categoryLabel: "Hydropower · 42 MW Run-of-River",
-  heroImage: "/images/hero_hydro_dam.jpg",
+  heroImage: "/images/hero_hydro_dam.avif",
   heroImageAlt:
     "Upper Marshyangdi Concrete Headworks and reservoir in Lamjung District",
   overviewParagraphs: [

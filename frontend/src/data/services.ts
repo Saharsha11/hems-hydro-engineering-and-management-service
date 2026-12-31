@@ -22,7 +22,7 @@ export const DEFAULT_SERVICE_DETAILS: ServiceDetailItem[] = [
     title: "Hydropower & Pumped Storage",
     description:
       "End-to-end civil and hydraulic engineering for run-of-river, peaking, and pumped storage schemes tailored to steep Himalayan gradients and high monsoon sediment loads.",
-    image: "/images/project_pumped_storage.jpg",
+    image: "/images/project_pumped_storage.avif",
     imageAlt:
       "Run-of-river and pumped storage hydropower plant in a steep Himalayan valley",
     keyTasks: [
@@ -38,7 +38,7 @@ export const DEFAULT_SERVICE_DETAILS: ServiceDetailItem[] = [
     title: "Dam Safety & Rehabilitation",
     description:
       "Independent safety audits, seismic stability evaluations, and structural rehabilitation for concrete gravity dams, barrages, and embankment structures.",
-    image: "/images/project_spillway_weir.jpg",
+    image: "/images/project_spillway_weir.avif",
     imageAlt: "Concrete diversion weir and radial spillway gates during inspection",
     keyTasks: [
       "Comprehensive dam safety inspections and Emergency Action Plans (EAP)",
@@ -53,7 +53,7 @@ export const DEFAULT_SERVICE_DETAILS: ServiceDetailItem[] = [
     title: "Hydrology & Flood Modeling",
     description:
       "Catchment-scale hydrological modeling, glacial lake outburst flood (GLOF) risk assessments, and 2D/3D hydraulic simulations for resilient river structures.",
-    image: "/images/hero_hydro_dam.jpg",
+    image: "/images/hero_hydro_dam.avif",
     imageAlt: "Concrete hydroelectric dam and river basin spillway in Nepal",
     keyTasks: [
       "Probable Maximum Flood (PMF) routing and flood frequency analysis",
@@ -68,7 +68,7 @@ export const DEFAULT_SERVICE_DETAILS: ServiceDetailItem[] = [
     title: "Municipal Water & Irrigation",
     description:
       "Hydraulic network design, bulk water intake works, treatment plant engineering, and command-area irrigation modernization for municipalities and provinces.",
-    image: "/images/project_water_treatment.jpg",
+    image: "/images/project_water_treatment.avif",
     imageAlt: "Municipal water treatment plant and sedimentation basins",
     keyTasks: [
       "Raw-water intake structures and gravity-fed transmission mains",
@@ -83,7 +83,7 @@ export const DEFAULT_SERVICE_DETAILS: ServiceDetailItem[] = [
     title: "SCADA & Telemetry Systems",
     description:
       "Real-time hydrological telemetry, automated spillway gate control, and powerhouse SCADA architecture built for remote mountain sites.",
-    image: "/images/project_scada_control.jpg",
+    image: "/images/project_scada_control.avif",
     imageAlt: "Hydropower SCADA control room and telemetry monitoring screens",
     keyTasks: [
       "PLC control architecture and remote spillway gate automation",
@@ -98,7 +98,7 @@ export const DEFAULT_SERVICE_DETAILS: ServiceDetailItem[] = [
     title: "ESIA & Regulatory Licensing",
     description:
       "Environmental and Social Impact Assessments, environmental flow compliance, and Owner’s Engineer supervision for generation and water-use approvals.",
-    image: "/images/about_engineering_team.jpg",
+    image: "/images/about_engineering_team.avif",
     imageAlt:
       "HEMS engineers reviewing regulatory drawings and site environmental plans",
     keyTasks: [
