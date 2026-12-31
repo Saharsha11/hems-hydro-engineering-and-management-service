@@ -870,3 +870,26 @@ export async function changePassword(
     throw new Error(message);
   }
 }
+
+export async function uploadPageImage(file: File): Promise<{
+  url: string;
+  absolute_url: string;
+}> {
+  const formData = new FormData();
+  formData.append("image", file);
+  const response = await apiFetch("/api/admin/upload-image/", {
+    method: "POST",
+    body: formData,
+  });
+  if (!response.ok) {
+    let message = `Failed to upload image (${response.status})`;
+    try {
+      const data = (await response.json()) as { detail?: string };
+      if (data.detail) message = data.detail;
+    } catch {
+      // keep fallback
+    }
+    throw new Error(message);
+  }
+  return (await response.json()) as { url: string; absolute_url: string };
+}

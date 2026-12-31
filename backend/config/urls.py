@@ -20,10 +20,12 @@ from django.contrib import admin
 from django.urls import include, path
 
 from accounts.views import AdminOverviewView
+from content.views import PublicSettingsView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/auth/', include('accounts.urls')),
+    path('api/public/settings/', PublicSettingsView.as_view(), name='public_settings'),
     path('api/admin/overview/', AdminOverviewView.as_view(), name='admin_overview'),
     path('api/admin/', include('content.urls')),
     path('api/admin/', include('careers.api_urls')),

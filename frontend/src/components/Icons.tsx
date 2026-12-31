@@ -481,3 +481,35 @@ export function ArrowDownIcon({ className = "w-5 h-5" }: IconProps) {
     </svg>
   );
 }
+
+export function FacebookLogo({ className = "w-4 h-4" }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      className={className}
+    >
+      <circle cx="12" cy="12" r="11" fill="#1877F2" />
+      <path
+        d="M13.5 19v-6h2l.3-2.3h-2.3V9.2c0-.67.19-1.12 1.15-1.12H16V6c-.21-.03-.94-.09-1.78-.09-1.76 0-2.97 1.07-2.97 3.05v1.7H9.25V13h2v6h2.25Z"
+        fill="#FFFFFF"
+      />
+    </svg>
+  );
+}
+
+export function LinkedInLogo({ className = "w-4 h-4" }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      className={className}
+    >
+      <rect x="1" y="1" width="22" height="22" rx="4" fill="#0A66C2" />
+      <path
+        d="M7.6 9.9H5V18h2.6V9.9ZM6.3 5.8a1.52 1.52 0 1 0 0 3.04 1.52 1.52 0 0 0 0-3.04ZM18.8 13.1c0-2.5-1.33-3.66-3.1-3.66a2.68 2.68 0 0 0-2.42 1.33V9.9h-2.6c.03.75 0 8.1 0 8.1h2.6v-4.52c0-.24.02-.48.09-.65a1.42 1.42 0 0 1 1.33-.95c.94 0 1.31.71 1.31 1.76V18h2.6l.19-4.9Z"
+        fill="#FFFFFF"
+      />
+    </svg>
+  );
+}

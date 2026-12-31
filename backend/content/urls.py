@@ -6,6 +6,7 @@ from .views import (
     AdminAlbumPhotoUploadView,
     AdminAlbumReorderPhotosView,
     AdminAlbumSetCoverView,
+    AdminImageUploadView,
     AdminPageSectionListView,
     AdminPageSectionUpsertView,
     AdminPhotoDetailView,
@@ -48,4 +49,5 @@ urlpatterns = [
         name='admin_page_section_upsert',
     ),
     path('settings/', AdminSettingsView.as_view(), name='admin_settings'),
+    path('upload-image/', AdminImageUploadView.as_view(), name='admin_upload_image'),
 ]

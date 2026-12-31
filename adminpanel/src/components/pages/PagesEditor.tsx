@@ -5,8 +5,29 @@ import {
   AlertCircleIcon,
   CheckCircleIcon,
   ExternalLinkIcon,
+  UploadIcon,
 } from "@/components/Icons";
-import { fetchPageSections, savePageSection } from "@/lib/api";
+import {
+  API_BASE_URL,
+  fetchPageSections,
+  savePageSection,
+  uploadPageImage,
+} from "@/lib/api";
+
+function resolveImagePreview(value: string | undefined): string {
+  if (!value) return "";
+  if (
+    value.startsWith("http://") ||
+    value.startsWith("https://") ||
+    value.startsWith("blob:")
+  ) {
+    return value;
+  }
+  if (value.startsWith("/media/")) {
+    return `${API_BASE_URL}${value}`;
+  }
+  return value;
+}
 
 const WEBSITE_HOME_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
@@ -46,6 +67,7 @@ const DEFAULT_SECTIONS: Record<PageKey, Record<string, Record<string, string>>> 
         "To deliver technically rigorous, site-specific hydro engineering and water management solutions that safeguard communities and endure extreme Himalayan hydrology.",
       vision:
         "To set the standard for independent hydropower, dam safety, and watershed engineering consultancy across Nepal and South Asia’s river basins.",
+      image: "/images/about_engineering_team.jpg",
     },
     core_values: {
       val_1: "Engineering Precision — Site-verified hydraulic & structural design",
@@ -72,7 +94,49 @@ export function PagesEditor() {
   const [activePage, setActivePage] = useState<PageKey>("home");
   const [sections, setSections] = useState(DEFAULT_SECTIONS);
   const [savingKey, setSavingKey] = useState<string | null>(null);
+  const [uploadingKey, setUploadingKey] = useState<string | null>(null);
   const [banner, setBanner] = useState<{ type: "success" | "error"; text: string } | null>(null);
+
+  async function handleImageUpload(
+    page: PageKey,
+    sectionKey: string,
+    field: string,
+    file: File
+  ) {
+    if (!file.type.startsWith("image/")) {
+      setBanner({
+        type: "error",
+        text: "Please select a valid image file (JPG, PNG, WebP, or GIF).",
+      });
+      return;
+    }
+    if (file.size > 10 * 1024 * 1024) {
+      setBanner({
+        type: "error",
+        text: "Image must be 10 MB or smaller.",
+      });
+      return;
+    }
+
+    const uploadKey = `${page}.${sectionKey}.${field}`;
+    setUploadingKey(uploadKey);
+    setBanner(null);
+    try {
+      const uploaded = await uploadPageImage(file);
+      updateField(page, sectionKey, field, uploaded.url);
+      setBanner({
+        type: "success",
+        text: `Image "${file.name}" uploaded. Click Save to persist it with this section.`,
+      });
+    } catch (err) {
+      setBanner({
+        type: "error",
+        text: err instanceof Error ? err.message : "Failed to upload image.",
+      });
+    } finally {
+      setUploadingKey(null);
+    }
+  }
 
   useEffect(() => {
     let active = true;
@@ -333,21 +397,46 @@ export function PagesEditor() {
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label className="font-label text-label-sm text-navy">
-                    Hero Image Path
+                    Hero Image
                   </label>
-                  <div className="flex items-center gap-3">
-                    <img
-                      src="/images/hero_hydro_dam.jpg"
-                      alt="Hero preview"
-                      className="w-12 h-10 object-cover rounded-sm border border-outline-variant shrink-0"
-                    />
-                    <input
-                      type="text"
-                      value={sections.home.hero.image}
-                      onChange={(e) => updateField("home", "hero", "image", e.target.value)}
-                      className="w-full px-3.5 py-2 rounded-sm border border-outline bg-soft-background font-body text-body-sm text-navy"
-                    />
+                  <div className="flex flex-wrap items-center gap-3">
+                    {sections.home.hero.image && (
+                      <img
+                        src={resolveImagePreview(sections.home.hero.image)}
+                        alt="Hero preview"
+                        className="w-16 h-12 object-cover rounded-sm border border-outline-variant shrink-0"
+                      />
+                    )}
+                    <label className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-sm border border-outline bg-background font-label text-label-sm text-navy hover:border-primary transition-colors cursor-pointer shrink-0">
+                      <UploadIcon className="w-4 h-4" />
+                      <span>
+                        {uploadingKey === "home.hero.image"
+                          ? "Uploading..."
+                          : "Upload from Computer"}
+                      </span>
+                      <input
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp,image/gif"
+                        disabled={uploadingKey === "home.hero.image"}
+                        onChange={(e) => {
+                          const file = e.target.files?.[0];
+                          if (file) {
+                            void handleImageUpload("home", "hero", "image", file);
+                          }
+                          e.target.value = "";
+                        }}
+                        className="sr-only"
+                      />
+                    </label>
                   </div>
+                  <input
+                    type="text"
+                    aria-label="Hero image path or URL"
+                    value={sections.home.hero.image}
+                    onChange={(e) => updateField("home", "hero", "image", e.target.value)}
+                    placeholder="/images/hero_hydro_dam.jpg"
+                    className="w-full px-3 py-1.5 rounded-sm border border-outline bg-soft-background font-body text-body-sm text-navy"
+                  />
                 </div>
               </div>
               <div className="flex justify-end">
@@ -522,6 +611,56 @@ export function PagesEditor() {
                     updateField("about", "mission_vision", "vision", e.target.value)
                   }
                   className={inputCls}
+                />
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <label className="font-label text-label-sm text-navy">
+                  Section Image
+                </label>
+                <div className="flex flex-wrap items-center gap-3">
+                  {sections.about.mission_vision.image && (
+                    <img
+                      src={resolveImagePreview(sections.about.mission_vision.image)}
+                      alt="About section preview"
+                      className="w-16 h-12 object-cover rounded-sm border border-outline-variant shrink-0"
+                    />
+                  )}
+                  <label className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-sm border border-outline bg-background font-label text-label-sm text-navy hover:border-primary transition-colors cursor-pointer shrink-0">
+                    <UploadIcon className="w-4 h-4" />
+                    <span>
+                      {uploadingKey === "about.mission_vision.image"
+                        ? "Uploading..."
+                        : "Upload from Computer"}
+                    </span>
+                    <input
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp,image/gif"
+                      disabled={uploadingKey === "about.mission_vision.image"}
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        if (file) {
+                          void handleImageUpload(
+                            "about",
+                            "mission_vision",
+                            "image",
+                            file
+                          );
+                        }
+                        e.target.value = "";
+                      }}
+                      className="sr-only"
+                    />
+                  </label>
+                </div>
+                <input
+                  type="text"
+                  aria-label="About image path or URL"
+                  value={sections.about.mission_vision.image ?? ""}
+                  onChange={(e) =>
+                    updateField("about", "mission_vision", "image", e.target.value)
+                  }
+                  placeholder="/images/about_engineering_team.jpg"
+                  className="w-full px-3 py-1.5 rounded-sm border border-outline bg-soft-background font-body text-body-sm text-navy"
                 />
               </div>
               <div className="flex justify-end">

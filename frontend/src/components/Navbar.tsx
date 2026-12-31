@@ -3,8 +3,28 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CloseIcon, MenuIcon } from "@/components/Icons";
+import {
+  CloseIcon,
+  FacebookLogo,
+  LinkedInLogo,
+  LocationPinIcon,
+  MenuIcon,
+  PhoneIcon,
+} from "@/components/Icons";
 import type { NavLink, SiteInfo } from "@/types/content";
+
+const API_BASE_URL =
+  process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+
+const DEFAULT_FACEBOOK_URL = "https://facebook.com/hemsnepal";
+const DEFAULT_LINKEDIN_URL = "https://linkedin.com/company/hems-nepal";
+
+interface TopBarData {
+  address: string;
+  phone: string;
+  facebookUrl: string;
+  linkedinUrl: string;
+}
 
 interface NavbarProps {
   siteInfo: SiteInfo;
@@ -15,8 +35,35 @@ interface NavbarProps {
 export function Navbar({ siteInfo, links, activeHref }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [topBar, setTopBar] = useState<TopBarData>({
+    address: siteInfo.addressLines.join(", "),
+    phone: siteInfo.phone,
+    facebookUrl: DEFAULT_FACEBOOK_URL,
+    linkedinUrl: DEFAULT_LINKEDIN_URL,
+  });
   const pathname = usePathname();
   const currentHref = activeHref ?? pathname;
+
+  useEffect(() => {
+    let active = true;
+    fetch(`${API_BASE_URL}/api/public/settings/`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: Record<string, string> | null) => {
+        if (!active || !data) return;
+        setTopBar((prev) => ({
+          address: data.company_address?.trim() || prev.address,
+          phone: data.company_phone?.trim() || prev.phone,
+          facebookUrl: data.social_facebook?.trim() || prev.facebookUrl,
+          linkedinUrl: data.social_linkedin?.trim() || prev.linkedinUrl,
+        }));
+      })
+      .catch(() => {
+        // Keep defaults if backend API is unavailable
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -25,12 +72,72 @@ export function Navbar({ siteInfo, links, activeHref }: NavbarProps) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileOpen]);
+
   return (
     <header
       className={`sticky top-0 z-30 bg-background border-b border-outline-variant transition-shadow duration-200 ease-out ${
         scrolled ? "shadow-md shadow-navy/10" : "shadow-none"
       }`}
     >
+      {/* Top Info Bar (hides smoothly on scroll) */}
+      <div
+        className={`bg-navy text-on-navy transition-all duration-300 ease-out overflow-hidden ${
+          scrolled
+            ? "max-h-0 opacity-0 -translate-y-full border-b-0"
+            : "max-h-16 opacity-100 translate-y-0 border-b border-on-navy/10"
+        }`}
+        aria-hidden={scrolled}
+      >
+        <div className="max-w-7xl mx-auto px-6 py-2 flex items-center justify-between gap-4 text-[13px] leading-4">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1 min-w-0">
+            <span className="inline-flex items-center gap-1.5 text-on-navy/90 truncate">
+              <LocationPinIcon className="w-3.5 h-3.5 text-accent shrink-0" />
+              <span className="truncate">{topBar.address}</span>
+            </span>
+            <a
+              href={`tel:${topBar.phone.replace(/[^\d+]/g, "")}`}
+              className="hidden sm:inline-flex items-center gap-1.5 text-on-navy/90 hover:text-on-navy transition-colors"
+            >
+              <PhoneIcon className="w-3.5 h-3.5 text-accent shrink-0" />
+              <span>{topBar.phone}</span>
+            </a>
+          </div>
+
+          <div className="flex items-center gap-3 shrink-0">
+            {topBar.facebookUrl && (
+              <a
+                href={topBar.facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="HEMS on Facebook"
+                className="inline-flex items-center justify-center rounded-full transition-transform duration-200 hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                <FacebookLogo className="w-5 h-5" />
+              </a>
+            )}
+            {topBar.linkedinUrl && (
+              <a
+                href={topBar.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="HEMS on LinkedIn"
+                className="inline-flex items-center justify-center rounded-sm transition-transform duration-200 hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                <LinkedInLogo className="w-5 h-5" />
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+
       <div className="max-w-7xl mx-auto px-6 py-2 flex items-center justify-between gap-6">
         <div className="flex items-center lg:flex-1">
           <Link
@@ -95,40 +202,78 @@ export function Navbar({ siteInfo, links, activeHref }: NavbarProps) {
         </div>
       </div>
 
-      {mobileOpen && (
-        <div className="lg:hidden border-t border-outline-variant bg-background">
-          <nav
-            aria-label="Mobile navigation"
-            className="max-w-7xl mx-auto px-6 py-4 flex flex-col gap-3"
-          >
-            {links.map((link) => {
-              const isActive = link.href === currentHref;
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  aria-current={isActive ? "page" : undefined}
-                  onClick={() => setMobileOpen(false)}
-                  className={
-                    isActive
-                      ? "font-nav font-semibold text-[15.5px] leading-5 text-primary py-1"
-                      : "font-nav font-semibold text-[15.5px] leading-5 text-body-text hover:text-primary py-1 transition-colors duration-state-change"
-                  }
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
-            <Link
-              href="/contact"
-              onClick={() => setMobileOpen(false)}
-              className="sm:hidden mt-2 inline-flex items-center justify-center px-5 py-2.5 rounded-sm bg-primary text-on-primary font-nav font-semibold text-[15.5px] leading-5 hover:bg-primary-hover transition-colors duration-state-change"
-            >
-              Contact us
-            </Link>
-          </nav>
-        </div>
-      )}
+      {/* Mobile Right-Side Slide-In Drawer */}
+      <div
+        className={`fixed inset-0 z-50 lg:hidden transition-opacity duration-300 ${
+          mobileOpen
+            ? "pointer-events-auto opacity-100"
+            : "pointer-events-none opacity-0"
+        }`}
+        aria-hidden={!mobileOpen}
+      >
+        <div
+          className="fixed inset-0 bg-navy/45 backdrop-blur-[1px]"
+          onClick={() => setMobileOpen(false)}
+        />
+        <aside
+          className={`fixed top-0 right-0 h-full w-72 max-w-[85vw] bg-background border-l border-outline-variant shadow-2xl flex flex-col justify-between p-6 transform transition-transform duration-300 ease-out ${
+            mobileOpen ? "translate-x-0" : "translate-x-full"
+          }`}
+        >
+          <div className="flex flex-col gap-6">
+            <div className="flex items-center justify-between pb-4 border-b border-outline-variant">
+              <img
+                src="/hems_logo.svg?v=2"
+                alt={siteInfo.fullName}
+                width={58}
+                height={48}
+                className="h-12 w-auto object-contain"
+              />
+              <button
+                type="button"
+                onClick={() => setMobileOpen(false)}
+                aria-label="Close navigation menu"
+                className="inline-flex items-center justify-center p-2 rounded-sm text-navy hover:bg-soft-background transition-colors duration-state-change"
+              >
+                <CloseIcon className="w-6 h-6" />
+              </button>
+            </div>
+
+            <nav aria-label="Mobile navigation" className="flex flex-col gap-2">
+              {links.map((link) => {
+                const isActive = link.href === currentHref;
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    aria-current={isActive ? "page" : undefined}
+                    onClick={() => setMobileOpen(false)}
+                    className={
+                      isActive
+                        ? "px-3 py-2.5 rounded-sm bg-primary-tint font-nav font-semibold text-[15.5px] leading-5 text-primary"
+                        : "px-3 py-2.5 rounded-sm font-nav font-semibold text-[15.5px] leading-5 text-body-text hover:bg-soft-background hover:text-primary transition-colors duration-state-change"
+                    }
+                  >
+                    {link.label}
+                  </Link>
+                );
+              })}
+              <Link
+                href="/contact"
+                aria-current={currentHref === "/contact" ? "page" : undefined}
+                onClick={() => setMobileOpen(false)}
+                className={
+                  currentHref === "/contact"
+                    ? "px-3 py-2.5 rounded-sm bg-primary-tint font-nav font-semibold text-[15.5px] leading-5 text-primary"
+                    : "px-3 py-2.5 rounded-sm font-nav font-semibold text-[15.5px] leading-5 text-body-text hover:bg-soft-background hover:text-primary transition-colors duration-state-change"
+                }
+              >
+                Contact us
+              </Link>
+            </nav>
+          </div>
+        </aside>
+      </div>
     </header>
   );
 }

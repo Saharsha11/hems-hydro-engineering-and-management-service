@@ -1,9 +1,13 @@
+import os
+import uuid
+
+from django.core.files.storage import default_storage
 from django.db import transaction
 from django.db.models import Count, Q
 from django.shortcuts import get_object_or_404
 from rest_framework import generics, status
 from rest_framework.parsers import FormParser, JSONParser, MultiPartParser
-from rest_framework.permissions import IsAuthenticated
+from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -220,3 +224,65 @@ class AdminSettingsView(APIView):
                 )
         data = {s.key: s.value for s in Setting.objects.all()}
         return Response(data)
+
+
+PUBLIC_SETTING_KEYS = {
+    'company_legal_name',
+    'company_short_name',
+    'company_address',
+    'company_phone',
+    'company_email',
+    'social_linkedin',
+    'social_facebook',
+}
+
+
+class PublicSettingsView(APIView):
+    """Public read-only endpoint exposing safe site settings for the public website."""
+
+    permission_classes = [AllowAny]
+
+    def get(self, request):
+        data = {
+            s.key: s.value
+            for s in Setting.objects.filter(key__in=PUBLIC_SETTING_KEYS)
+        }
+        return Response(data)
+
+
+ALLOWED_IMAGE_EXTS = {'.jpg', '.jpeg', '.png', '.webp', '.gif'}
+
+
+class AdminImageUploadView(APIView):
+    """Upload a page section image from the user's computer into MEDIA_ROOT/pages/."""
+
+    permission_classes = [IsAuthenticated]
+    parser_classes = [MultiPartParser, FormParser]
+
+    def post(self, request):
+        image_file = request.FILES.get('image')
+        if not image_file:
+            return Response(
+                {'detail': 'No image file provided.'},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        if image_file.size > 10 * 1024 * 1024:
+            return Response(
+                {'detail': 'Image must be 10 MB or smaller.'},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        ext = os.path.splitext(image_file.name)[1].lower()
+        if ext not in ALLOWED_IMAGE_EXTS:
+            return Response(
+                {'detail': 'Unsupported file type. Use JPG, PNG, WebP, or GIF.'},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        filename = f'pages/{uuid.uuid4().hex}{ext}'
+        saved_path = default_storage.save(filename, image_file)
+        relative_url = default_storage.url(saved_path)
+        absolute_url = request.build_absolute_uri(relative_url)
+        return Response(
+            {'url': relative_url, 'absolute_url': absolute_url},
+            status=status.HTTP_201_CREATED,
+        )
